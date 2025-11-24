@@ -1,0 +1,91 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#4F46E5', 'primaryTextColor': '#fff', 'primaryBorderColor': '#4338CA', 'lineColor': '#6366F1', 'secondaryColor': '#F0F9FF', 'tertiaryColor': '#EEF2FF'}}}%%
+
+flowchart TB
+    subgraph BORROWER["Borrower Touchpoints"]
+        direction LR
+        B1[📱 Web Chat]
+        B2[📞 Voice/IVR]
+        B3[💬 SMS]
+        B4[📧 Email]
+        B5[📄 Doc Portal]
+    end
+
+    subgraph SALIENT["Salient Origination AI Platform"]
+        direction TB
+        
+        subgraph MODULES["AI Modules"]
+            direction LR
+            M1[🤖 Conversation AI<br/>Intent • Entities • Dialogue]
+            M2[📑 Doc Intelligence<br/>Classify • Extract • Validate]
+            M3[✅ QA Engine<br/>Disclosures • Risk • Fairness]
+            M4[🧠 Underwriter Co-pilot<br/>Summarize • Flag • Suggest]
+        end
+
+        subgraph PLATFORM["Platform Services"]
+            direction LR
+            P1[📊 Data & Event Bus]
+            P2[⚙️ Policy Service]
+            P3[📝 Governance & Audit]
+            P4[🔌 Integration Hub]
+        end
+
+        subgraph ML["ML Infrastructure"]
+            direction LR
+            ML1[Model Registry]
+            ML2[Training Pipeline]
+            ML3[Feedback Loops]
+        end
+    end
+
+    subgraph LENDER["Lender Systems"]
+        direction LR
+        L1[🏦 LOS<br/>Blend • Encompass • nCino]
+        L2[👥 CRM<br/>Salesforce • HubSpot]
+        L3[📞 Contact Center<br/>Genesys • Five9]
+        L4[🔐 KYC/IDV<br/>Plaid • Socure]
+        L5[💳 Payment Rails]
+    end
+
+    subgraph OPS["Lender Users"]
+        direction LR
+        O1[👤 Agents]
+        O2[📋 Underwriters]
+        O3[⚖️ Compliance]
+        O4[📈 Ops Managers]
+    end
+
+    %% Borrower to Salient
+    B1 & B2 & B3 & B4 --> M1
+    B5 --> M2
+
+    %% Module interactions
+    M1 --> P1
+    M2 --> P1
+    M3 --> P1
+    M4 --> P1
+    
+    P1 --> P2
+    P2 --> P3
+    P3 --> P4
+
+    %% Platform to ML
+    P1 --> ML3
+    ML3 --> ML2
+    ML2 --> ML1
+    ML1 --> M1 & M2 & M3 & M4
+
+    %% Salient to Lender Systems
+    P4 --> L1 & L2 & L3 & L4 & L5
+
+    %% Lender Users interact with Salient
+    O1 --> M1
+    O2 --> M4
+    O3 --> M3
+    O4 --> P3
+
+    %% Styling
+    style SALIENT fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px
+    style MODULES fill:#DBEAFE,stroke:#3B82F6
+    style PLATFORM fill:#E0E7FF,stroke:#6366F1
+    style ML fill:#FEF3C7,stroke:#F59E0B
+

@@ -1,0 +1,82 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#4F46E5', 'primaryTextColor': '#fff', 'primaryBorderColor': '#4338CA', 'lineColor': '#6366F1', 'secondaryColor': '#F0F9FF', 'tertiaryColor': '#EEF2FF'}}}%%
+
+flowchart TB
+    subgraph LEAD["1. Lead & Initial Inquiry"]
+        L1[Borrower clicks ad / visits site / calls]
+        L2[Exploring: Do I qualify? What terms?]
+    end
+
+    subgraph PREQUAL["2. Pre-qualification"]
+        PQ1[Collect minimal data]
+        PQ2[Soft pull / rules check]
+        PQ3[Show indicative offers]
+    end
+
+    subgraph APP["3. Full Application & IDV"]
+        A1[Complete application form]
+        A2[KYC / Identity verification]
+        A3[Basic fraud checks]
+    end
+
+    subgraph DOCS["4. Stipulation & Doc Collection"]
+        D1[LOS generates stipulation list]
+        D2[Lender sends requests]
+        D3[Borrower uploads docs]
+    end
+
+    subgraph REVIEW["5. Doc Review & Verification"]
+        R1[Classify & extract fields]
+        R2[Validate consistency]
+        R3[Fraud screening]
+        R4[Human review of exceptions]
+    end
+
+    subgraph UW["6. Underwriting & Pricing"]
+        U1[Credit models score file]
+        U2[Policy engine evaluation]
+        U3[Underwriter reviews edge cases]
+        U4[Final decision & pricing]
+    end
+
+    subgraph OFFER["7. Offer & Acceptance"]
+        O1[Present offer to borrower]
+        O2[Handle questions / negotiation]
+        O3[Capture acceptance]
+    end
+
+    subgraph CLOSE["8. Closing & Funding"]
+        C1[Final disclosures]
+        C2[E-sign agreements]
+        C3[Disburse funds]
+    end
+
+    subgraph ONBOARD["9. Onboarding & Servicing"]
+        ON1[Welcome communications]
+        ON2[Payment setup]
+        ON3[Handoff to servicing]
+    end
+
+    LEAD --> PREQUAL
+    PREQUAL --> APP
+    APP --> DOCS
+    DOCS --> REVIEW
+    REVIEW --> UW
+    UW --> OFFER
+    OFFER --> CLOSE
+    CLOSE --> ONBOARD
+
+    %% Salient AI Touchpoints (highlighted)
+    style PREQUAL fill:#DBEAFE,stroke:#3B82F6
+    style DOCS fill:#DBEAFE,stroke:#3B82F6
+    style REVIEW fill:#DBEAFE,stroke:#3B82F6
+    style UW fill:#E0E7FF,stroke:#6366F1
+    style ONBOARD fill:#D1FAE5,stroke:#10B981
+
+    %% Legend
+    subgraph LEGEND["Salient AI Opportunities"]
+        direction LR
+        LEG1[🔵 High Priority - MVP/6mo]
+        LEG2[🟣 Medium Priority - 6-12mo]
+        LEG3[🟢 Existing Salient Strength]
+    end
+
